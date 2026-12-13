@@ -8,122 +8,137 @@
     {
       "task_id": "fastapi-01",
       "category": "routing",
-      "title": "Fix APIRouter prefix handling with trailing slash",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_router_events.py",
-      "status": "pending_commit_pin"
+      "title": "WebSocket routes ignored the APIRouter prefix",
+      "base_commit": "cb4da936437d7e9fbc544f7f8c3237e01a6e2312",
+      "test_target": "tests/test_ws_router.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/2640"
     },
     {
       "task_id": "fastapi-02",
       "category": "dependencies",
-      "title": "Resolve nested Depends override in sub-application",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_dependency_overrides.py",
-      "status": "pending_commit_pin"
+      "title": "Dependency overrides were ignored on router WebSocket routes",
+      "base_commit": "210af1fd3dc0f612a08fa02a0cb3f5adb81e5bfb",
+      "test_target": "tests/test_ws_router.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/1122"
     },
     {
       "task_id": "fastapi-03",
       "category": "validation",
-      "title": "Handle Optional Query parameter default with Pydantic v2",
-      "base_commit": "TBD_DASARI_VERIFY",
+      "title": "Omitting a required list query parameter could break Pydantic validation error encoding",
+      "base_commit": "071b8f27f965c29caeab6e04b17f7b9201b090e4",
       "test_target": "tests/test_query.py",
-      "status": "pending_commit_pin"
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/9929"
     },
     {
       "task_id": "fastapi-04",
       "category": "openapi",
-      "title": "Preserve custom response_model alias in OpenAPI schema",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_openapi_examples.py",
-      "status": "pending_commit_pin"
+      "title": "OpenAPI response schemas mishandled nested computed fields",
+      "base_commit": "913c68062c8990ea2c00d856d81b7e2383485155",
+      "test_target": "tests/test_computed_fields.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/14490"
     },
     {
       "task_id": "fastapi-05",
       "category": "security",
-      "title": "Fix OAuth2PasswordBearer auto_error=False behavior",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_security_oauth2.py",
-      "status": "pending_commit_pin"
+      "title": "HTTPBearer(auto_error=False) raised HTTP 403 for a non-Bearer authorization scheme",
+      "base_commit": "d61f5e4b555b123bf222503fc0e076cbae6a7ebc",
+      "test_target": "tests/test_security_http_bearer_optional.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/282"
     },
     {
       "task_id": "fastapi-06",
       "category": "websockets",
-      "title": "Propagate WebSocket disconnect code cleanly in Lifespan",
-      "base_commit": "TBD_DASARI_VERIFY",
+      "title": "WebSocket routes misclassified path parameters that used a converter",
+      "base_commit": "0bb8920ae1298e178b29ccf8a2dab4486c09143d",
       "test_target": "tests/test_ws_router.py",
-      "status": "pending_commit_pin"
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/3879"
     },
     {
       "task_id": "fastapi-07",
       "category": "serialization",
-      "title": "Encode UUID and Enum keys consistently in jsonable_encoder",
-      "base_commit": "TBD_DASARI_VERIFY",
+      "title": "jsonable_encoder dropped exclude_defaults when encoding dictionary keys and values",
+      "base_commit": "4ffd45172059cb32c3326cedde2c7ecf579c5db8",
       "test_target": "tests/test_jsonable_encoder.py",
-      "status": "pending_commit_pin"
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/16043"
     },
     {
       "task_id": "fastapi-08",
       "category": "middleware",
-      "title": "Preserve response headers on HTTPException in custom middleware",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_custom_route_class.py",
-      "status": "pending_commit_pin"
+      "title": "Streaming responses could lose access to yielded resources or uploaded files before transmission finished",
+      "base_commit": "861b22c40897a03d2d7e5926923d962121ed5e2e",
+      "test_target": "tests/test_dependency_contextmanager.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/14099"
     },
     {
       "task_id": "fastapi-09",
       "category": "forms",
-      "title": "Validate mixed UploadFile and Form fields in multipart request",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_forms_from_non_pydantic_models.py",
-      "status": "pending_commit_pin"
+      "title": "Form models that allowed extra fields dropped repeated values for those fields",
+      "base_commit": "740ec2787b25e59f7aa9e3df1db09d4489c22718",
+      "test_target": "tests/test_forms_single_model.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/14303"
     },
     {
       "task_id": "fastapi-10",
       "category": "background_tasks",
-      "title": "Ensure BackgroundTasks execute after streaming response",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_background_tasks.py",
-      "status": "pending_commit_pin"
+      "title": "app.frontend() discarded background tasks registered by dependencies",
+      "base_commit": "1d211b9c1009d577f39fa2b19b10d9a93a72a0ed",
+      "test_target": "tests/test_frontend.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/16105"
     },
     {
       "task_id": "fastapi-11",
       "category": "response_model",
-      "title": "Respect response_model_exclude_unset with union return types",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_response_model_include_exclude.py",
-      "status": "pending_commit_pin"
+      "title": "response_model_* exclusions were ignored on non-generator endpoints annotated with Iterable",
+      "base_commit": "0f3d3b2f9f09f04fe612d4b7db32485170c9f1dd",
+      "test_target": "tests/test_skip_defaults.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/15093"
     },
     {
       "task_id": "fastapi-12",
       "category": "cookies",
-      "title": "Handle Cookie alias resolution on CamelCase header names",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_param_in_path_and_query.py",
-      "status": "pending_commit_pin"
+      "title": "Cookie model extraction mishandled field-name fallback under Pydantic alias settings",
+      "base_commit": "43f46fb14feeee78f4077a55eb3f95f792b7cd9d",
+      "test_target": "tests/test_header_cookie_alias_choices.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/16562"
     },
     {
       "task_id": "fastapi-13",
       "category": "lifespan",
-      "title": "Run mounted sub-app lifespan startup/shutdown hooks",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_sub_applications_mount.py",
-      "status": "pending_commit_pin"
+      "title": "include_router() failed to merge nested router lifespans",
+      "base_commit": "22bf988dfb085f45449bc137401af0105a86cdf5",
+      "test_target": "tests/test_router_events.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/9630"
     },
     {
       "task_id": "fastapi-14",
-      "category": "cli",
-      "title": "Detect app instance cleanly when factory=True in fastapi_cli",
-      "base_commit": "TBD_DASARI_VERIFY",
-      "test_target": "tests/test_cli.py",
-      "status": "pending_commit_pin"
+      "category": "response_validation",
+      "title": "FastAPI accepted None for a non-optional response model",
+      "base_commit": "12f60cac7a2262231374404c538f0b227f9b9496",
+      "test_target": "tests/test_validate_response.py",
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/2725"
     },
     {
       "task_id": "fastapi-15",
       "category": "typing",
-      "title": "Support Annotated dependencies inside WebSocket endpoints",
-      "base_commit": "TBD_DASARI_VERIFY",
+      "title": "Reusing Annotated parameter metadata broke multiply decorated routes and nested routers",
+      "base_commit": "6ce6c8954cf0bf526cc605e8f5eb1e3f2b95c675",
       "test_target": "tests/test_annotated.py",
-      "status": "pending_commit_pin"
+      "status": "metadata_verified",
+      "pr_url": "https://github.com/fastapi/fastapi/pull/9315"
     }
   ]
 }

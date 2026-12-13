@@ -1,7 +1,8 @@
 # Specification — GraphDistill-MCP (`SPEC.md`)
 
 **Pair:** Venkata Sai Yakkshit Reddy Asodi, Dasari Praneeth
-**Baseline:** `context-gen-cli` (`v1.3.8`, `ctx.cedzlabs.com`)  
+**Baseline:** `context-gen-cli` (`1.3.9`, `ctx.cedzlabs.com`)
+
 **Target Repo:** `fastapi/fastapi` (15 tasks from `tasks.json`)
 
 ---
@@ -36,6 +37,6 @@
 
 ## 4. Project Slices (4 Slices)
 1. **Slice 1 (M1 Thin Slice — Done):** `tasks.json` (15 tasks), `benchmark_runner.py`, `PERMISSION_PLAN.md`, `hooks/pre-commit`, and unit-tested secret scrubber (`pytest` Rung 4).
-2. **Slice 2 (M1/M2 Baseline):** Run `context-gen-cli v1.3.8` on `fastapi-01..15` to record baseline `Pass@1` and token counts.
+2. **Slice 2 (Start of M2):** Use `npx -y context-gen-cli@1.3.9 --mcp` for the full-AST baseline on `fastapi-01..15` and record `Pass@1` and token counts.
 3. **Slice 3 (M2 Treatment):** Implement query-conditioned dependency subgraph pruning in `GraphDistill-MCP` and verify against edge cases #2 and #3.
 4. **Slice 4 (M2/M3 Eval & Blind Review):** Run paired 15-task evaluation within the `$20` budget + anonymized blind diff review for final report.

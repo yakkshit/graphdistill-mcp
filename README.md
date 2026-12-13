@@ -1,13 +1,13 @@
 # GraphDistill-MCP (M1 Setup)
 
-Token-efficient, query-conditioned MCP context pruning evaluated against `context-gen-cli` on 15 `fastapi/fastapi` tasks.
+Token-efficient, query-conditioned MCP context pruning will be evaluated against `context-gen-cli` on 15 `fastapi/fastapi` tasks.
 
 ## Verified CLI & MCP Versions
 - **Python:** `3.11.5`
 - **pytest:** `9.0.3`
 - **Node.js:** `v22.15.0`
 - **Bun:** `1.4.2`
-- **Baseline MCP Server (`context-gen-cli`):** `1.3.8` (`https://ctx.cedzlabs.com/`)
+- **Baseline MCP Server (`context-gen-cli`):** `1.3.9` (`https://ctx.cedzlabs.com/`)
 
 ## From Clean Clone to First Agent Run
 ```bash
@@ -22,7 +22,7 @@ python3 benchmark_runner.py
 python3 -m pytest -v
 
 # 4. Verify baseline MCP server CLI is runnable
-npx -y context-gen-cli --version
+npx -y context-gen-cli@1.3.9 --version
 
 # 5. Start your coding agent (Codex or Antigravity) using AGENTS.md + .mcp.json
 #    Make sure PERMISSION_PLAN.md rules are active, then export raw logs to transcripts/
@@ -30,7 +30,7 @@ npx -y context-gen-cli --version
 
 ## Repository Contents
 - `SPEC.md` — Acceptance criteria, 5 edge cases, out-of-scope, 4 slices
-- `M1.md` — Attacker view, M0 baseline, M2 budget, thin-slice Rung 4 check, disclosures
+- `M1.md` — Attacker view, M2 baseline and budget, thin-slice Rung 4 check, disclosures
 - `AGENTS.md` & `.mcp.json` — Agent instructions & MCP server wiring
 - `PERMISSION_PLAN.md` — Allow / Ask / Deny rules with reasons
 - `hooks/pre-commit` — Automated secret-leakage check before git commits

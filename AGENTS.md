@@ -16,7 +16,7 @@ You are assisting with the **GraphDistill-MCP** benchmark evaluating token effic
   "mcpServers": {
     "context-gen-baseline": {
       "command": "npx",
-      "args": ["-y", "context-gen-cli", "--mcp"]
+      "args": ["-y", "context-gen-cli@1.3.9", "--mcp"]
     },
     "graphdistill-mcp": {
       "command": "python3",

@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{enumitem}
+\pagestyle{empty}
+
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{warnbd}{HTML}{D97706}
+\definecolor{okbg}{HTML}{ECFDF5}
+\definecolor{okbd}{HTML}{059669}
+\definecolor{codebg}{HTML}{F3F4F6}
+
+\begin{document}
+
+\noindent
+{\Large\textbf{Checkpoint 1: Annotated Agent Transcript}}\\[2pt]
+\textbf{Student:} Venkata Sai Yakkshit Reddy Asodi \hfill \textbf{Course:} Agentic AI Programming (WS 2026/27)\\
+\textbf{Project:} GraphDistill-MCP (\texttt{Team ID: <INSERT\_TEAM\_ID>}) \hfill \textbf{Tool / Model:} Antigravity (Workspace-Write)
+
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+\noindent\textbf{Session Goal:} Consolidate the M1 thin slice in \texttt{submission M1/} (\texttt{tasks.json}, \texttt{AGENTS.md}, \texttt{PERMISSION\_PLAN.md}, \texttt{tests/test\_secret\_scrubber.py}) and verify it runs cleanly from a fresh clone without leaking secrets.
+
+\begin{tcolorbox}[colback=codebg,colframe=gray!50,boxrule=0.4pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\ttfamily
+\textbf{[Prompt]:} Using \texttt{tasks.json} and \texttt{tests/test\_secret\_scrubber.py} in \texttt{submission M1/}, create \texttt{benchmark\_runner.py} to enforce our 60k-token and \$20 budget caps, and verify both the runner and pytest pass.\\
+\textbf{[Agent]:} Writes \texttt{benchmark\_runner.py} importing \texttt{from tests.test\_secret\_scrubber import scrub\_secrets} [...]\\
+\textbf{[Command]:} \$ python3 benchmark\_runner.py \&\& python3 -m pytest -v\\
+Traceback (most recent call last):\\
+\hspace*{1em}File ".../submission M1/benchmark\_runner.py", line 5, in <module>\\
+\hspace*{2em}from tests.test\_secret\_scrubber import scrub\_secrets\\
+ModuleNotFoundError: No module named 'tests.test\_secret\_scrubber'
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=warnbg,colframe=warnbd,boxrule=0.6pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small
+\textbf{Annotation 1 — Where it went wrong:} The agent assumed \texttt{tests/} was importable as a Python package from \texttt{benchmark\_runner.py} without creating \texttt{tests/\_\_init\_\_.py}. Separately, my initial M1 draft lacked a git hook and explicit attacker-view/edge-case checks from \texttt{M1\_spec\_and\_setup.pdf}.\\
+\textbf{Annotation 2 — When \& how I noticed:} Immediately when executing the clean-clone smoke command (\texttt{python3 benchmark\_runner.py}), which crashed with \texttt{ModuleNotFoundError} before \texttt{pytest} could run.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=codebg,colframe=gray!50,boxrule=0.4pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small\ttfamily
+\textbf{[Agent Fix]:} Creates \texttt{tests/\_\_init\_\_.py} and re-runs verification [...]\\
+\textbf{[Command]:} \$ python3 benchmark\_runner.py \&\& python3 -m pytest -v\\
+M1 HARNESS READY: Repo: fastapi/fastapi | Tasks: 15 | Cap: 60000 tokens\\
+tests/test\_secret\_scrubber.py::test\_scrubs\_seeded\_api\_keys PASSED [ 50\%]\\
+tests/test\_secret\_scrubber.py::test\_preserves\_normal\_fastapi\_code PASSED [100\%]\\
+============================== 2 passed in 0.01s ===============================
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=okbg,colframe=okbd,boxrule=0.6pt,left=6pt,right=6pt,top=4pt,bottom=4pt]
+\small
+\textbf{Annotation 3 — What I changed afterwards (Spec, Hook \& Verification):}
+\begin{itemize}[leftmargin=12pt,nosep]
+  \item \textbf{Packaging fix:} Added \texttt{tests/\_\_init\_\_.py} so \texttt{benchmark\_runner.py} executes from any clean clone without \texttt{PYTHONPATH} workarounds.
+  \item \textbf{Automated Hook:} Added \texttt{hooks/pre-commit} to run \texttt{pytest tests/test\_secret\_scrubber.py} and block staged API keys (\texttt{sk-}, \texttt{ghp\_}, \texttt{AIza}) before every commit.
+  \item \textbf{Spec & Attacker Audit:} Added 5 concrete edge cases to \texttt{SPEC.md} and the threat model + Rung 4 seeded-secret verification summary to \texttt{M1.md}.
+\end{itemize}
+\end{tcolorbox}
+
+\end{document}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[hook] Running secret-scrubber unit tests..."
+python3 -m pytest tests/test_secret_scrubber.py -q
+
+echo "[hook] Checking staged files for hardcoded API keys..."
+if git diff --cached -U0 | grep -E "sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z\-_]{20,}"; then
+  echo "[hook] BLOCKED: Potential API key detected in staged changes!"
+  exit 1
+fi
+echo "[hook] Clean."

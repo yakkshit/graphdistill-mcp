@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "context-gen-baseline": {
+      "command": "npx",
+      "args": ["-y", "context-gen-cli", "--mcp"]
+    },
+    "graphdistill-mcp": {
+      "command": "python3",
+      "args": ["src/graphdistill_mcp/server.py"]
+    }
+  }
+}
